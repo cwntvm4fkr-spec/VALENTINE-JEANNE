@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Saint-Valentin 💘</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #ffe6eb;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        #container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        h1 {
+            font-size: 40px;
+            margin-bottom: 40px;
+        }
+
+        button {
+            font-size: 20px;
+            padding: 15px 30px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            position: absolute;
+        }
+
+        #yes {
+            background-color: #ff4d6d;
+            color: white;
+            left: 50%;
+            top: 50%;
+            transform: translate(-120px, -25px);
+        }
+
+        #no {
+            background-color: #999;
+            color: white;
+            width: 100px;
+            height: 50px;
+            left: 50%;
+            top: 50%;
+            transform: translate(20px, -25px);
+        }
+
+        #love {
+            display: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        #love h1 {
+            white-space: pre-line;
+        }
+
+        img {
+            margin-top: 20px;
+            width: 300px;
+            border-radius: 15px;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            pointer-events: none;
+            user-select: none;
+            animation: floatUp 4s linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity:1; }
+            50% { transform: translateY(-100px) scale(1.5); opacity:0.8; }
+            100% { transform: translateY(-200px) scale(0); opacity:0; }
+        }
+    </style>
+</head>
+<body>
+<div id="container">
+    <h1>Veux-tu être ma Valentine ? 💌</h1>
+
+    <button id="yes" onclick="showLove()">Oui</button>
+    <button id="no">Non</button>
+
+    <div id="love">
+        <h1>Bonne réponse bb,
+Je t'aime fort ma chérie ❤️</h1>
+        <img src="jeanne.jpg">
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("no");
+
+    // Déplacer le bouton Non aléatoirement
+    noBtn.addEventListener("mouseover", () => {
+        const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+        noBtn.style.transform = "translate(0, 0)";
+    });
+
+    noBtn.addEventListener("click", (e) => e.preventDefault());
+
+    // Fonction pour le bouton Oui
+    function showLove() {
+        document.querySelector("h1").style.display = "none";
+        document.getElementById("yes").style.display = "none";
+        document.getElementById("no").style.display = "none";
+        const loveDiv = document.getElementById("love");
+        loveDiv.style.display = "block";
+        loveDiv.querySelector("h1").textContent = "Bonne réponse bb,\nJe t'aime fort ma chérie ❤️";
+
+        // Lancer les coeurs
+        startHearts();
+    }
+
+    // Fonction pour générer les coeurs
+    function startHearts() {
+        setInterval(() => {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.textContent = "❤️";
+
+            // Position aléatoire
+            heart.style.left = Math.random() * window.innerWidth + "px";
+            heart.style.top = window.innerHeight + "px";
+
+            // Taille aléatoire
+            heart.style.fontSize = (10 + Math.random() * 30) + "px";
+
+            document.body.appendChild(heart);
+
+            // Supprimer le coeur après l'animation
+            setTimeout(() => {
+                heart.remove();
+            }, 4000);
+
+        }, 200); // toutes les 0.2s pour en faire plein rapidement
+    }
+</script>
+</body>
+</html>
